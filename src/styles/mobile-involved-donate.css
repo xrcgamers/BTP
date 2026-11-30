@@ -1,0 +1,211 @@
+/* BTP mobile refinement — Get Involved + Donate.
+   Additive only. Existing GSAP/component structure remains intact. */
+
+@media (max-width:900px){
+  /* GET INVOLVED */
+  .get-involved-home{
+    padding:clamp(82px,11svh,108px) 22px clamp(94px,13svh,124px);
+    overflow:hidden;
+  }
+
+  .involved-heading{
+    gap:30px;
+    margin-bottom:clamp(54px,8svh,74px);
+  }
+
+  .involved-heading h2{
+    max-width:10ch;
+    font-size:clamp(3.05rem,13.5vw,5.7rem);
+    line-height:.83;
+  }
+
+  .involvement-row{
+    grid-template-columns:34px minmax(0,1fr);
+    gap:16px 12px;
+    min-height:0;
+    padding:clamp(30px,5svh,42px) 0;
+  }
+
+  .involvement-number{
+    padding-top:7px;
+    font-size:9px;
+  }
+
+  .involvement-row h3{
+    max-width:10ch;
+    font-size:clamp(2.45rem,10.8vw,4.25rem);
+    line-height:.89;
+  }
+
+  .involvement-row > p,
+  .involvement-row > a{
+    grid-column:2;
+  }
+
+  .involvement-row > p{
+    font-size:.94rem;
+    line-height:1.68;
+  }
+
+  .involvement-row > a{
+    width:max-content;
+    min-height:42px;
+    align-items:center;
+  }
+
+  .involvement-row:active{
+    background:rgba(255,255,255,.025);
+  }
+
+  .involved-statement{
+    gap:24px;
+    margin-top:clamp(58px,8svh,78px);
+    padding-top:28px;
+  }
+
+  .involved-statement > p{
+    max-width:19ch;
+    font-size:clamp(1.55rem,6.8vw,2.35rem);
+  }
+
+  .involved-statement > a{
+    min-height:44px;
+  }
+
+  /* DONATE HOME */
+  .donate-home{
+    min-height:auto;
+    grid-template-columns:1fr;
+    gap:34px;
+    align-content:center;
+    padding:clamp(88px,12svh,118px) 22px clamp(96px,13svh,126px);
+  }
+
+  .donate-home-number{
+    padding-top:0;
+  }
+
+  .donate-home-main > p:first-child{
+    margin-bottom:18px;
+  }
+
+  .donate-home h2{
+    max-width:7.5ch;
+    font-size:clamp(3.65rem,16.5vw,6.7rem);
+    line-height:.79;
+  }
+
+  .donate-home-copy{
+    max-width:34rem;
+    margin-top:30px;
+    font-size:clamp(.94rem,3.8vw,1.02rem);
+    line-height:1.7;
+  }
+
+  .donate-home a{
+    min-height:44px;
+    margin-top:30px;
+    align-items:center;
+  }
+
+  .donate-home-line{
+    right:-18vw;
+    bottom:9%;
+    width:72vw;
+    opacity:.88;
+  }
+
+  /* DONATE PAGE */
+  .donate-page-hero{
+    padding:130px 22px 78px;
+  }
+
+  .donate-page-hero h1{
+    font-size:clamp(3.7rem,16vw,6.7rem);
+    line-height:.79;
+  }
+
+  .donate-page-hero > p:last-child{
+    margin-top:30px;
+  }
+
+  .donate-checkout-section{
+    gap:48px;
+    padding:72px 22px 82px;
+  }
+
+  .donate-checkout-intro h2{
+    font-size:clamp(3rem,12.5vw,5rem);
+    line-height:.86;
+  }
+
+  .donate-checkout-intro > p:last-child{
+    margin-top:26px;
+  }
+
+  .donation-form{
+    padding:26px 20px;
+  }
+
+  .donation-currency button{
+    min-height:54px;
+  }
+
+  .donation-amount-input{
+    min-height:72px;
+  }
+
+  .donation-amount-input input{
+    font-size:clamp(2rem,10vw,3.4rem);
+  }
+
+  .donation-submit{
+    min-height:58px;
+  }
+
+  .donate-principles article{
+    min-height:230px;
+    padding:32px 22px;
+  }
+
+  .donate-principles h3{
+    margin:52px 0 16px;
+  }
+}
+
+@media (max-width:520px){
+  .get-involved-home,
+  .donate-home{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .involved-heading h2{
+    font-size:clamp(2.85rem,12.8vw,4.35rem);
+  }
+
+  .involvement-row h3{
+    font-size:clamp(2.25rem,10.2vw,3.5rem);
+  }
+
+  .donate-home h2{
+    font-size:clamp(3.25rem,15.2vw,5.25rem);
+  }
+
+  .donate-page-hero,
+  .donate-checkout-section{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .donation-form{
+    padding:24px 17px;
+  }
+}
+
+@media (max-width:360px){
+  .involved-heading h2{font-size:2.75rem}
+  .involvement-row h3{font-size:2.2rem}
+  .donate-home h2{font-size:3.05rem}
+  .donate-checkout-intro h2{font-size:2.8rem}
+}

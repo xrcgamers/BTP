@@ -1,0 +1,86 @@
+/* BTP selector repair.
+   Additive overrides for malformed escaped selectors in involved/donate CSS.
+   Safe to load after the existing section styles. */
+
+/* GET INVOLVED */
+.involvement-row:hover{
+  padding-right:18px;
+  padding-left:18px;
+  background:rgba(255,255,255,.035);
+}
+
+.involved-page-hero > p:last-child{
+  max-width:650px;
+  margin:45px 0 0 auto;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* DONATE */
+.donate-home-main > p:first-child{
+  margin:0 0 22px;
+  color:#d8f4ff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+
+.donate-page-hero > p:last-child{
+  max-width:660px;
+  margin:45px 0 0 auto;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.donate-checkout-intro > p:first-child{
+  margin:0 0 22px;
+  color:var(--orange);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+
+.donate-checkout-intro > p:last-child{
+  max-width:560px;
+  margin:34px 0 0;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* Restore the intended transition declaration without the malformed
+   "*background*" token. */
+.involvement-row{
+  transition:
+    padding .35s ease,
+    background .35s ease;
+}
+
+@media(max-width:900px){
+  /* Phones/touch layouts should not shift sideways from hover emulation. */
+  .involvement-row:hover{
+    padding-right:0;
+    padding-left:0;
+    background:transparent;
+  }
+
+  .involved-page-hero > p:last-child,
+  .donate-page-hero > p:last-child{
+    margin-top:30px;
+  }
+
+  .donate-home-main > p:first-child{
+    margin-bottom:18px;
+  }
+
+  .donate-checkout-intro > p:last-child{
+    margin-top:26px;
+  }
+}
+
+@media(hover:none){
+  .involvement-row:hover{
+    padding-right:0;
+    padding-left:0;
+    background:transparent;
+  }
+}

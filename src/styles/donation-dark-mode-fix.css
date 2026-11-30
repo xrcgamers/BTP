@@ -1,0 +1,80 @@
+/* Donation form dark-mode contrast repair.
+   Additive only: preserves the existing donation layout and payment behavior. */
+
+[data-theme="dark"] .donation-form--pesapal,
+.dark .donation-form--pesapal,
+html.dark .donation-form--pesapal {
+  color: #f4f7fb;
+}
+
+[data-theme="dark"] .donation-form--pesapal label,
+[data-theme="dark"] .donation-form--pesapal legend,
+[data-theme="dark"] .donation-form--pesapal .donation-methods p,
+.dark .donation-form--pesapal label,
+.dark .donation-form--pesapal legend,
+.dark .donation-form--pesapal .donation-methods p,
+html.dark .donation-form--pesapal label,
+html.dark .donation-form--pesapal legend,
+html.dark .donation-form--pesapal .donation-methods p {
+  color: #f4f7fb;
+  opacity: 1;
+}
+
+[data-theme="dark"] .donation-form--pesapal .donation-details input,
+.dark .donation-form--pesapal .donation-details input,
+html.dark .donation-form--pesapal .donation-details input {
+  border-color: rgba(255,255,255,.28);
+  color: #fff;
+}
+
+[data-theme="dark"] .donation-form--pesapal input::placeholder,
+.dark .donation-form--pesapal input::placeholder,
+html.dark .donation-form--pesapal input::placeholder {
+  color: rgba(255,255,255,.48);
+  opacity: 1;
+}
+
+[data-theme="dark"] .donation-form--pesapal .donation-currency-note,
+[data-theme="dark"] .donation-form--pesapal .donation-methods span,
+[data-theme="dark"] .donation-form--pesapal .donation-provider-note,
+.dark .donation-form--pesapal .donation-currency-note,
+.dark .donation-form--pesapal .donation-methods span,
+.dark .donation-form--pesapal .donation-provider-note,
+html.dark .donation-form--pesapal .donation-currency-note,
+html.dark .donation-form--pesapal .donation-methods span,
+html.dark .donation-form--pesapal .donation-provider-note {
+  color: rgba(244,247,251,.72);
+  opacity: 1;
+}
+
+[data-theme="dark"] .donation-form--pesapal .donation-trust,
+[data-theme="dark"] .donation-form--pesapal .donation-trust p,
+.dark .donation-form--pesapal .donation-trust,
+.dark .donation-form--pesapal .donation-trust p,
+html.dark .donation-form--pesapal .donation-trust,
+html.dark .donation-form--pesapal .donation-trust p {
+  color: #e9f0f8;
+}
+
+[data-theme="dark"] .donation-form--pesapal .donation-methods,
+.dark .donation-form--pesapal .donation-methods,
+html.dark .donation-form--pesapal .donation-methods {
+  border-color: rgba(255,255,255,.18);
+}
+
+/* Also covers projects where theme state is expressed through body rather than html. */
+body[data-theme="dark"] .donation-form--pesapal {
+  color: #f4f7fb;
+}
+body[data-theme="dark"] .donation-form--pesapal label,
+body[data-theme="dark"] .donation-form--pesapal legend,
+body[data-theme="dark"] .donation-form--pesapal .donation-methods p {
+  color: #f4f7fb;
+  opacity: 1;
+}
+body[data-theme="dark"] .donation-form--pesapal .donation-methods span,
+body[data-theme="dark"] .donation-form--pesapal .donation-currency-note,
+body[data-theme="dark"] .donation-form--pesapal .donation-provider-note {
+  color: rgba(244,247,251,.72);
+  opacity: 1;
+}

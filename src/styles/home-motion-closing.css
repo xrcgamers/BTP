@@ -1,0 +1,45 @@
+/* Animation support only — existing section layouts remain authoritative. */
+
+.involvement-row{
+  --btp-involved-line:0%;
+  position:relative;
+}
+
+.involvement-row::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  width:var(--btp-involved-line);
+  height:2px;
+  background:var(--orange);
+  pointer-events:none;
+}
+
+.story-portrait{will-change:clip-path,transform}
+.donate-home-main h2{will-change:transform}
+
+@media(max-width:900px){
+  .involvement-row::after{height:1px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .stories-heading>*,
+  .stories-heading>div>*,
+  .stories-empty>*,
+  .stories-empty>div>*,
+  .story-portrait,
+  .story-content,
+  .involved-heading>*,
+  .involved-heading>div>*,
+  .involvement-row>*,
+  .involved-statement>*,
+  .donate-home-number,
+  .donate-home-main>*,
+  .donate-home-line{
+    opacity:1!important;
+    transform:none!important;
+    clip-path:none!important;
+  }
+  .involvement-row{--btp-involved-line:100%!important}
+}

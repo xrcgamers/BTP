@@ -1,0 +1,121 @@
+
+/* BTP Internal Page Polish v2
+   Additive only: no component markup, data, routing, payment logic or homepage animation changes. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Shared page opening: CSS-only so it cannot interfere with existing GSAP. */
+  main > section:first-child,
+  .internal-page > section:first-child {
+    animation: btpInternalPageIn .72s cubic-bezier(.22,.8,.24,1) both;
+  }
+
+  @keyframes btpInternalPageIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Programs — editorial rows get depth without changing layout. */
+  .programs-page article,
+  .programs-page .program-row,
+  .programs-page .program-item {
+    transition: transform .55s cubic-bezier(.22,.8,.24,1),
+                opacity .4s ease;
+  }
+  .programs-page article:hover,
+  .programs-page .program-row:hover,
+  .programs-page .program-item:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Events — keep empty state calm but intentional. */
+  .events-page article,
+  .events-page .event-card,
+  .events-page .events-empty {
+    transition: transform .45s cubic-bezier(.22,.8,.24,1),
+                border-color .3s ease;
+  }
+  .events-page article:hover,
+  .events-page .event-card:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Get involved — large interactive choices feel more alive. */
+  .involved-page a,
+  .get-involved-page a {
+    transition: transform .35s cubic-bezier(.22,.8,.24,1),
+                opacity .25s ease;
+  }
+  .involved-page a:hover,
+  .get-involved-page a:hover {
+    transform: translateX(7px);
+  }
+
+  /* Contact — focus motion only; no form behavior changes. */
+  .contact-page input,
+  .contact-page textarea,
+  .contact-page select {
+    transition: border-color .25s ease, box-shadow .25s ease,
+                transform .25s ease;
+  }
+  .contact-page input:focus,
+  .contact-page textarea:focus,
+  .contact-page select:focus {
+    transform: translateY(-1px);
+  }
+
+  /* Donate — deliberately excludes transform on buttons/fields used by payment UX. */
+  .donate-page .donation-form,
+  .donate-page .donate-panel,
+  .donate-page .donation-panel {
+    transition: box-shadow .45s ease, border-color .35s ease;
+  }
+}
+
+/* Consistent editorial opening rhythm on internal pages. */
+.programs-page,
+.events-page,
+.involved-page,
+.get-involved-page,
+.contact-page,
+.donate-page {
+  position: relative;
+  isolation: isolate;
+}
+
+/* A quiet page-edge accent that echoes BTP's path language. */
+.programs-page::before,
+.events-page::before,
+.involved-page::before,
+.get-involved-page::before,
+.contact-page::before,
+.donate-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(18px, 3vw, 52px);
+  width: 1px;
+  height: clamp(54px, 9vw, 118px);
+  background: linear-gradient(to bottom, currentColor, transparent);
+  opacity: .12;
+  pointer-events: none;
+}
+
+/* Mobile: preserve polish but remove hover-dependent movement. */
+@media (max-width: 900px) {
+  .programs-page article:hover,
+  .programs-page .program-row:hover,
+  .programs-page .program-item:hover,
+  .events-page article:hover,
+  .events-page .event-card:hover,
+  .involved-page a:hover,
+  .get-involved-page a:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > section:first-child,
+  .internal-page > section:first-child {
+    animation: none !important;
+  }
+}

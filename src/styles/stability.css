@@ -1,0 +1,38 @@
+.site-content{min-height:70svh}
+
+.theme-toggle{
+  position:fixed;
+  z-index:79;
+  right:24px;
+  bottom:24px;
+  display:grid;
+  width:46px;
+  height:46px;
+  place-items:center;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--canvas);
+  color:var(--text);
+  box-shadow:0 8px 30px rgba(0,0,0,.1);
+  cursor:pointer;
+}
+
+.theme-toggle:focus-visible,
+.whatsapp-button:focus-visible{
+  outline:3px solid var(--bright-blue);
+  outline-offset:3px;
+}
+
+@media(max-width:900px){
+  .theme-toggle{right:18px;bottom:18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}

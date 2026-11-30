@@ -1,0 +1,141 @@
+
+/*
+ * BTP — Hero Window + Large Desktop Gallery Scale
+ *
+ * ADDITIVE VISUAL PATCH ONLY.
+ * No component markup or GSAP timelines are changed.
+ */
+
+/* ---------------------------------------------------------
+   HERO: make the existing animated .hero-photo feel like an
+   opening cut through the page rather than a card on top.
+   Existing GSAP still owns clip-path / dimensions / x / y.
+   --------------------------------------------------------- */
+
+.cinematic-hero .hero-photo {
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+
+/*
+ * Keep this layer transparent. GSAP already animates its scale/yPercent,
+ * so we deliberately do not replace its transform here.
+ */
+.cinematic-hero .hero-photo-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/*
+ * The photograph fills a slightly larger "scene" behind the opening.
+ * Negative inset creates overscan, so the animated window can move/resize
+ * without exposing edges. RegistryImage's inline object-position is kept.
+ */
+.cinematic-hero .hero-photo-image.registry-image--photo {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Remove any generic image-system surface treatment inside the hero only. */
+.cinematic-hero .hero-photo .registry-image {
+  border-radius: 0;
+  outline: 0;
+}
+
+/*
+ * Very subtle optical edge: not a visible card border. It simply keeps
+ * bright photographs from looking pasted on while retaining the "window".
+ */
+.cinematic-hero .hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.055);
+}
+
+/* ---------------------------------------------------------
+   MOMENTS: stop gallery photography becoming enormous on
+   desktop / large monitors. Width variation and interactions
+   remain controlled by the existing gallery implementation.
+   --------------------------------------------------------- */
+
+@media (min-width: 1200px) {
+  .moments-gallery,
+  .gallery-section,
+  .gallery-home {
+    --btp-gallery-desktop-height: clamp(330px, 38vh, 460px);
+  }
+
+  /* Cover the known gallery image/frame selectors without changing DOM. */
+  .moments-gallery .gallery-item,
+  .moments-gallery .gallery-card,
+  .moments-gallery .gallery-image,
+  .moments-gallery .gallery-slide,
+  .gallery-section .gallery-item,
+  .gallery-section .gallery-card,
+  .gallery-section .gallery-image,
+  .gallery-home .gallery-item,
+  .gallery-home .gallery-card,
+  .gallery-home .gallery-image {
+    height: var(--btp-gallery-desktop-height);
+    max-height: 460px;
+  }
+
+  .moments-gallery .registry-image--photo,
+  .gallery-section .registry-image--photo,
+  .gallery-home .registry-image--photo {
+    max-height: 460px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .moments-gallery,
+  .gallery-section,
+  .gallery-home {
+    --btp-gallery-desktop-height: clamp(350px, 36vh, 480px);
+  }
+
+  .moments-gallery .gallery-item,
+  .moments-gallery .gallery-card,
+  .moments-gallery .gallery-image,
+  .moments-gallery .gallery-slide,
+  .gallery-section .gallery-item,
+  .gallery-section .gallery-card,
+  .gallery-section .gallery-image,
+  .gallery-home .gallery-item,
+  .gallery-home .gallery-card,
+  .gallery-home .gallery-image {
+    max-height: 480px;
+  }
+}
+
+/* Do not force desktop sizing onto touch/mobile layouts. */
+@media (max-width: 1199px) {
+  .cinematic-hero .hero-photo-image.registry-image--photo {
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero .hero-photo-image.registry-image--photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,251 @@
+.moments-gallery {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(110px,14vw,190px) 0;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+.moments-heading {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 50px;
+  padding: 0 clamp(24px,4.5vw,76px);
+  margin-bottom: clamp(70px,8vw,115px);
+}
+
+.moments-heading > p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.moments-heading span {
+  color: var(--orange);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .23em;
+}
+
+.moments-heading h2 {
+  margin: 24px 0 0;
+  font-size: clamp(3.7rem,7.6vw,8.5rem);
+  line-height: .85;
+  letter-spacing: -.07em;
+}
+
+.moments-heading h2 em {
+  color: var(--blue);
+  font-style: normal;
+}
+
+.moments-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 25px 0;
+}
+
+.moments-track {
+  display: flex;
+  width: max-content;
+  gap: 22px;
+  padding-right: 22px;
+  will-change: transform;
+}
+
+.moment-card {
+  flex: none;
+  height: clamp(300px,42vw,540px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transform-origin: center;
+}
+
+.moment-wide { width: clamp(470px,56vw,820px); }
+.moment-landscape { width: clamp(390px,45vw,670px); }
+
+.moment-placeholder {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.moment-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(255,255,255,.28);
+}
+
+.moment-placeholder > * {
+  position: relative;
+  z-index: 1;
+}
+
+.moment-placeholder span {
+  font-size: 8px;
+  letter-spacing: .22em;
+  opacity: .62;
+}
+
+.moment-placeholder strong {
+  margin-top: 13px;
+  font-size: clamp(2rem,4vw,4.8rem);
+  line-height: .88;
+  letter-spacing: -.06em;
+}
+
+.moment-placeholder small {
+  max-width: 280px;
+  margin-top: 20px;
+  line-height: 1.55;
+  opacity: .62;
+}
+
+.moment-placeholder-1 { background: linear-gradient(135deg,#07162e,#087fd7 58%,#16b8ef); }
+.moment-placeholder-2 { background: linear-gradient(135deg,#f29b22,#9b4327 50%,#07162e); }
+.moment-placeholder-3 { background: linear-gradient(135deg,#07162e,#382b80 55%,#087fd7); }
+.moment-placeholder-4 { background: linear-gradient(135deg,#087fd7,#07162e 55%,#f29b22); }
+.moment-placeholder-5 { background: linear-gradient(135deg,#07162e,#0d568b 48%,#f29b22); }
+
+.moments-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  align-items: end;
+  margin-top: 48px;
+  padding: 0 clamp(24px,4.5vw,76px);
+}
+
+.moments-caption p {
+  max-width: 550px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.moments-caption span {
+  color: var(--blue);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.moment-lightbox {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(22px,5vw,70px);
+  background: rgba(4,10,20,.96);
+  color: white;
+}
+
+.moment-lightbox-image {
+  display: flex;
+  width: min(84vw,1250px);
+  height: min(76vh,820px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.moment-lightbox-image span {
+  font-size: 9px;
+  letter-spacing: .2em;
+  opacity: .65;
+}
+
+.moment-lightbox-image strong {
+  margin-top: 12px;
+  font-size: clamp(2.5rem,6vw,7rem);
+  line-height: .86;
+  letter-spacing: -.07em;
+}
+
+.moment-lightbox-image small {
+  margin-top: 20px;
+  opacity: .65;
+}
+
+.moment-close {
+  position: absolute;
+  z-index: 2;
+  top: 25px;
+  right: 25px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+}
+
+.moment-lightbox-meta {
+  position: absolute;
+  right: clamp(22px,5vw,70px);
+  bottom: 22px;
+  left: clamp(22px,5vw,70px);
+  display: flex;
+  justify-content: space-between;
+  color: #9eabbc;
+  font-size: 9px;
+  letter-spacing: .14em;
+}
+
+.moment-lightbox-meta p { margin: 0; }
+
+@media (max-width: 900px) {
+  .moments-gallery { padding: 100px 0 120px; }
+
+  .moments-heading {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding: 0 22px;
+  }
+
+  .moments-heading h2 {
+    font-size: clamp(3.3rem,14vw,6rem);
+  }
+
+  .moments-track { gap: 14px; padding-right: 14px; }
+
+  .moment-card {
+    height: min(58vh,480px);
+  }
+
+  .moment-wide { width: min(82vw,620px); }
+  .moment-landscape { width: min(72vw,540px); }
+
+  .moments-caption {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0 22px;
+  }
+
+  .moments-caption span { display: none; }
+
+  .moment-lightbox { padding: 60px 18px; }
+  .moment-lightbox-image {
+    width: 100%;
+    height: 70vh;
+  }
+}

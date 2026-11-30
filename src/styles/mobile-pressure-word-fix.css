@@ -1,0 +1,26 @@
+/*
+  BTP mobile Transformation word-wrap repair.
+  Keep after transformation.css via the existing Transformation.tsx import.
+*/
+@media (max-width:900px){
+  .trans-stage-mobile h2{
+    font-size:clamp(3.15rem,15.8vw,6.4rem);
+    line-height:.84;
+    letter-spacing:-.078em;
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+}
+
+@media (max-width:420px){
+  .trans-stage-mobile h2{
+    font-size:clamp(2.9rem,15.2vw,4rem);
+  }
+}
+
+@media (max-width:360px){
+  .trans-stage-mobile h2{
+    font-size:clamp(2.65rem,14.8vw,3.35rem);
+  }
+}

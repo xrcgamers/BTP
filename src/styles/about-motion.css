@@ -1,0 +1,76 @@
+.about-page-motion{
+  overflow:clip;
+}
+
+.about-page-motion .about-hero h1,
+.about-page-motion .about-story h2,
+.about-page-motion .about-vision h2,
+.about-page-motion .about-target h2,
+.about-page-motion .about-foundations h2,
+.about-page-motion .about-leadership h2,
+.about-page-motion .about-future > div{
+  will-change:transform,opacity;
+}
+
+.about-page-motion .leader-portrait{
+  overflow:hidden;
+  will-change:clip-path,transform,opacity;
+}
+
+.about-page-motion .leader-portrait img{
+  transition:transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+@media(hover:hover) and (pointer:fine){
+  .about-page-motion .leadership-list article:hover .leader-portrait img{
+    transform:scale(1.035);
+  }
+
+  .about-page-motion .about-foundations article{
+    transition:
+      padding .38s cubic-bezier(.22,1,.36,1),
+      background-color .3s ease;
+  }
+
+  .about-page-motion .about-foundations article:hover{
+    padding-right:16px;
+    padding-left:16px;
+    background:color-mix(in srgb,var(--canvas) 55%,transparent);
+  }
+
+  .about-page-motion .about-foundations article svg{
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+  }
+
+  .about-page-motion .about-foundations article:hover svg{
+    transform:translate(4px,4px);
+  }
+}
+
+@media(max-width:900px){
+  .about-page-motion{
+    overflow:hidden;
+  }
+
+  .about-page-motion .about-foundations article{
+    contain:layout paint;
+  }
+
+  .about-page-motion .about-future > div{
+    gap:clamp(10px,3vw,22px);
+  }
+
+  .about-page-motion .about-future > div i{
+    flex:0 0 auto;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .about-page-motion *,
+  .about-page-motion *::before,
+  .about-page-motion *::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition-duration:.01ms!important;
+  }
+}

@@ -1,0 +1,39 @@
+/* MOBILE FOUNDATION MOTION SUPPORT
+   Geometry remains owned by program-foundation-images.css. */
+
+@media (max-width:900px){
+  .foundations-mobile-path{
+    transform-origin:top center;
+    will-change:transform;
+  }
+
+  .foundations-mobile article>span,
+  .foundation-mobile-image,
+  .foundation-mobile-image .registry-image,
+  .foundations-mobile article h3,
+  .foundations-mobile article p{
+    will-change:transform,opacity;
+  }
+
+  .foundation-mobile-image{
+    isolation:isolate;
+  }
+
+  .foundation-mobile-image .registry-image{
+    transform-origin:center center;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .foundations-mobile-path,
+  .foundations-mobile article>span,
+  .foundation-mobile-image,
+  .foundation-mobile-image .registry-image,
+  .foundations-mobile article h3,
+  .foundations-mobile article p{
+    opacity:1 !important;
+    transform:none !important;
+    clip-path:none !important;
+    will-change:auto !important;
+  }
+}

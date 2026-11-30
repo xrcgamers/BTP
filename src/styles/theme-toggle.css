@@ -1,0 +1,54 @@
+.theme-toggle{
+  position:fixed !important;
+  z-index:90;
+  right:24px;
+  bottom:24px;
+  display:grid;
+  width:46px;
+  height:46px;
+  min-width:46px;
+  min-height:46px;
+  place-items:center;
+  margin:0;
+  padding:0;
+  border:1px solid var(--border);
+  border-radius:50%;
+  background:var(--canvas);
+  color:var(--text);
+  box-shadow:0 8px 30px rgba(0,0,0,.12);
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+.theme-toggle:hover{
+  transform:translateY(-2px);
+}
+
+.theme-toggle:focus-visible{
+  outline:3px solid var(--bright-blue);
+  outline-offset:3px;
+}
+
+.theme-toggle svg{
+  display:block;
+  pointer-events:none;
+}
+
+@media(max-width:900px){
+  .theme-toggle{
+    right:18px;
+    bottom:18px;
+    width:44px;
+    height:44px;
+    min-width:44px;
+    min-height:44px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .theme-toggle{
+    transition:none !important;
+    transform:none !important;
+  }
+}

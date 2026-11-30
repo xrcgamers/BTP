@@ -1,0 +1,103 @@
+
+/* BTP Responsive QA v1
+   Production safety layer. No layout redesign and no animation timelines changed. */
+
+html {
+  overflow-x: clip;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+img, svg, video {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* Prevent long content/URLs from forcing horizontal overflow. */
+main, section, article, header, footer, nav, form,
+[class*="page"], [class*="section"] {
+  min-width: 0;
+}
+
+p, li, a, h1, h2, h3, h4 {
+  overflow-wrap: break-word;
+}
+
+/* Keyboard visibility across light and dark surfaces. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #16b8ef;
+  outline-offset: 4px;
+}
+
+/* Forms: stop mobile browsers from zooming due to tiny controls. */
+@media (max-width: 767px) {
+  input, select, textarea, button {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Touch targets without changing desktop proportions. */
+@media (pointer: coarse) {
+  :where(button, [role="button"]) {
+    min-height: 44px;
+  }
+}
+
+/* Laptop / tablet guardrails. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .site-shell,
+  .page-shell,
+  .internal-page {
+    max-width: 100%;
+  }
+}
+
+/* Large-display typography: cap runaway viewport-sized copy where possible. */
+@media (min-width: 1600px) {
+  .programs-home-heading h2,
+  .foundations-heading h2,
+  .stories-home h2,
+  .get-involved-home h2,
+  .donate-home h2 {
+    max-width: 18ch;
+  }
+}
+
+/* Floating controls should remain clear of common mobile browser UI. */
+@media (max-width: 767px) {
+  .back-to-top,
+  .theme-toggle-floating,
+  .whatsapp-button,
+  .whatsapp-float {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* Dark-mode native controls remain legible. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Reduced motion remains a first-class production fallback. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

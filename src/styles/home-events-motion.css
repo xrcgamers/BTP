@@ -1,0 +1,43 @@
+/* Upcoming Events motion support only. Existing Events layout remains authoritative. */
+
+.events-home-grid{
+  --btp-events-line:0%;
+  position:relative;
+}
+
+.events-home-grid::before{
+  content:"";
+  position:absolute;
+  z-index:5;
+  left:0;
+  top:-1px;
+  width:var(--btp-events-line);
+  height:2px;
+  background:var(--orange);
+  pointer-events:none;
+}
+
+.events-home-grid article{
+  will-change:transform,opacity,clip-path;
+}
+
+.events-home-heading h2{
+  will-change:transform,opacity;
+}
+
+@media(max-width:900px){
+  .events-home-grid::before{height:1px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .events-home-heading>*,
+  .events-home-heading>div>*,
+  .events-home-grid article,
+  .events-empty,
+  .events-home-footer>*{
+    opacity:1!important;
+    transform:none!important;
+    clip-path:none!important;
+  }
+  .events-home-grid{--btp-events-line:100%!important}
+}

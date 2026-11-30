@@ -1,0 +1,174 @@
+/* BTP mobile refinement — Upcoming Events + Stories.
+   Additive only: existing components and GSAP remain untouched. */
+
+@media (max-width:900px){
+  /* EVENTS */
+  .upcoming-events{
+    padding:clamp(82px,11svh,108px) 22px clamp(94px,13svh,124px);
+    overflow:hidden;
+  }
+
+  .events-home-heading{
+    gap:30px;
+    margin-bottom:clamp(54px,8svh,72px);
+  }
+
+  .events-home-heading h2{
+    max-width:10ch;
+    font-size:clamp(3.05rem,13.5vw,5.7rem);
+    line-height:.83;
+  }
+
+  .events-home-grid,
+  .events-home-side{gap:16px}
+
+  .event-card{
+    min-height:300px;
+    padding:24px;
+  }
+
+  .event-card-featured{
+    min-height:clamp(430px,62svh,540px);
+  }
+
+  .event-card-body{padding:42px 0 24px}
+
+  .event-card h3{
+    font-size:clamp(2.5rem,11.5vw,4.6rem);
+    line-height:.89;
+  }
+
+  .event-card:not(.event-card-featured) h3{
+    font-size:clamp(2.1rem,9.5vw,3.35rem);
+  }
+
+  .event-card-summary{
+    margin-top:18px;
+    font-size:.94rem;
+  }
+
+  .events-empty{
+    min-height:clamp(390px,56svh,500px);
+    gap:24px;
+    padding:34px 24px;
+    align-content:center;
+  }
+
+  .events-empty-compact{min-height:clamp(390px,56svh,500px)}
+
+  .events-empty-icon{
+    width:48px;
+    height:48px;
+  }
+
+  .events-empty h3{
+    max-width:10ch;
+    font-size:clamp(2.75rem,12vw,4.9rem);
+    line-height:.87;
+  }
+
+  .events-empty-copy{
+    margin-top:24px;
+    font-size:.94rem;
+  }
+
+  .events-home-footer{
+    gap:24px;
+    margin-top:34px;
+  }
+
+  /* STORIES */
+  .stories-home{
+    padding:clamp(82px,11svh,108px) 22px clamp(94px,13svh,124px);
+    overflow:hidden;
+  }
+
+  .stories-heading{
+    gap:30px;
+    margin-bottom:clamp(54px,8svh,72px);
+  }
+
+  .stories-heading h2{
+    max-width:10ch;
+    font-size:clamp(3.05rem,13.5vw,5.7rem);
+    line-height:.83;
+  }
+
+  .story{min-height:0}
+
+  .story-portrait{
+    min-height:clamp(360px,52svh,500px);
+  }
+
+  .story-content{
+    min-height:clamp(400px,54svh,520px);
+    padding:38px 24px;
+  }
+
+  .story-content blockquote{
+    margin-top:28px;
+    font-size:clamp(1.9rem,8.5vw,3.2rem);
+    line-height:1.05;
+  }
+
+  .story-person{margin-top:34px}
+
+  .stories-empty{
+    min-height:clamp(410px,58svh,520px);
+    gap:24px;
+    padding:36px 24px;
+    align-content:center;
+  }
+
+  .stories-empty > svg{margin-top:0}
+
+  .stories-empty h3{
+    max-width:10ch;
+    font-size:clamp(2.75rem,12vw,4.9rem);
+    line-height:.87;
+  }
+
+  .stories-empty-copy{
+    margin-top:24px;
+    font-size:.94rem;
+  }
+}
+
+@media (max-width:520px){
+  .upcoming-events,
+  .stories-home{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .events-home-heading h2,
+  .stories-heading h2{
+    font-size:clamp(2.85rem,12.8vw,4.35rem);
+  }
+
+  .event-card{padding:21px}
+
+  .event-card-featured{
+    min-height:clamp(400px,58svh,480px);
+  }
+
+  .events-empty,
+  .stories-empty{
+    padding:30px 20px;
+  }
+
+  .events-empty h3,
+  .stories-empty h3{
+    font-size:clamp(2.5rem,11.5vw,3.9rem);
+  }
+}
+
+@media (max-width:360px){
+  .events-home-heading h2,
+  .stories-heading h2{font-size:2.75rem}
+
+  .event-card h3{font-size:2.45rem}
+
+  .events-empty h3,
+  .stories-empty h3{font-size:2.35rem}
+}
